@@ -78,7 +78,10 @@ class Parser {
             size_t old=pos;
             try { n->children.push_back(stmt()); } catch (const runtime_error &) { recover(old,true); }
         }
-        need("}"); return n;
+        if (cur().kind=="eof") {
+            try { need("}"); } catch (const runtime_error &) {}
+        } else need("}");
+        return n;
     }
     Tree stmt() {
         size_t start=pos;
