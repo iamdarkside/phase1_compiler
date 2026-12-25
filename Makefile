@@ -7,6 +7,7 @@ bminor: $(SOURCES) src/common.h src/semantic.h
 
 test: bminor
 	bash tests/run.sh
+	python3 tests/phase2.py
 
 clean:
 	rm -f bminor
